@@ -1,0 +1,45 @@
+﻿@using PerfectPattern.Controllers
+@model DesignerViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h1 class="my-4">Your Designer Dashboard</h1>
+    <p><strong>Disclaimer:</strong> You don't need to design the cloth if you don't want to; you can buy the original clothes.</p>
+
+    <h2>In-Progress Designs</h2>
+    <div class="row">
+        @foreach (var design in Model.InProgressDesigns)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <img src="@(design.Product.Images?.FirstOrDefault()?.ImageUrl ?? "/images/default-product.jpg")" class="card-img-top" alt="@design.Product.Name" />
+                    <div class="card-body">
+                        <h5 class="card-title">@design.Product.Name</h5>
+                        <p class="card-text">Size: @design.Size</p>
+                        <p class="card-text">Created: @design.CreatedAt.ToString("d MMM yyyy")</p>
+                        <a href="/Design/Create?productId=@design.ProductId" class="btn btn-secondary">Edit Design</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <h2>Previous Designs</h2>
+    <div class="row">
+        @foreach (var design in Model.PreviousDesigns)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <img src="@(design.Product.Images?.FirstOrDefault()?.ImageUrl ?? "/images/default-product.jpg")" class="card-img-top" alt="@design.Product.Name" />
+                    <div class="card-body">
+                        <h5 class="card-title">@design.Product.Name</h5>
+                        <p class="card-text">Size: @design.Size</p>
+                        <p class="card-text">Created: @design.CreatedAt.ToString("d MMM yyyy")</p>
+                        <a href="/Design/Create?productId=@design.ProductId" class="btn btn-secondary">View Design</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

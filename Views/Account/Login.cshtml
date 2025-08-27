@@ -1,0 +1,20 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h1 class="my-4">Login</h1>
+    <p><strong>Disclaimer:</strong> You don't need to design the cloth if you don't want to; you can buy the original clothes.</p>
+    <form asp-action="Login" method="post">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input name="email" class="form-control" required />
+            <span class="text-danger">@ViewData.ModelState[""]?.Errors.FirstOrDefault()?.ErrorMessage</span>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input name="password" type="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Login</button>
+        <a href="/Account/ForgotPassword" class="btn btn-link">Forgot Password?</a>
+    </form>
+</div>

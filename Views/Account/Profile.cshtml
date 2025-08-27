@@ -1,0 +1,57 @@
+﻿@model PerfectPattern.Models.User
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h1 class="my-4">Your Profile</h1>
+    <p><strong>Disclaimer:</strong> You don't need to design the cloth if you don't want to; you can buy the original clothes.</p>
+    <div class="text-center mb-4">
+        <img src="@Model.Photo" alt="Profile Photo" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" />
+    </div>
+    <form asp-action="Profile" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="PasswordHash" />
+        <input type="hidden" asp-for="Photo" />
+        <input type="hidden" asp-for="CreatedAt" />
+        <div class="form-group">
+            <label asp-for="FirstName">First Name</label>
+            <input asp-for="FirstName" class="form-control" required />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="LastName">Last Name</label>
+            <input asp-for="LastName" class="form-control" required />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" class="form-control" readonly />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PhoneNumber">Phone Number (Optional)</label>
+            <input asp-for="PhoneNumber" class="form-control" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Country">Country</label>
+            <input asp-for="Country" class="form-control" />
+            <span asp-validation-for="Country" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Update Profile</button>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="text-danger mt-3">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <p>@error.ErrorMessage</p>
+                }
+            </div>
+        }
+    </form>
+    <form asp-action="DeleteAccount" method="post">
+        <button type="submit" class="btn btn-danger mt-3" onclick="return confirm('Are you sure you want to delete your account?');">Delete Account</button>
+    </form>
+    <form asp-action="Logout" method="post">
+        <button type="submit" class="btn btn-secondary mt-3">Logout</button>
+    </form>
+</div>
